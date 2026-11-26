@@ -1,0 +1,29 @@
+[
+  {
+    "titulo": "Reflexão Crítica",
+    "itens": [
+      {
+        "rotulo": "Texto",
+        "texto": "Espaço para registrar uma reflexão sobre experiências, desafios e crescimento ao longo do ano."
+      }
+    ]
+  },
+  {
+    "titulo": "Conexões Interdisciplinares",
+    "itens": [
+      {
+        "rotulo": "Texto",
+        "texto": "Espaço para mostrar como diferentes áreas do conhecimento se conectaram nos projetos e aprendizados."
+      }
+    ]
+  },
+  {
+    "titulo": "Aprendizados para a Vida",
+    "itens": [
+      {
+        "rotulo": "Texto",
+        "texto": "Espaço para registrar conhecimentos, habilidades e valores que podem continuar fazendo parte da vida depois da escola."
+      }
+    ]
+  }
+]

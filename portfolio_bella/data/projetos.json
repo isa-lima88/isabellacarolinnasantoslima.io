@@ -1,0 +1,20 @@
+[
+  {
+    "nome": "A Mostra Tecnológica",
+    "classe": "PROJETO 01",
+    "icone": "↗",
+    "descricao": "Site desenvolvido para pessoas com TDAH.",
+    "pergunta": null,
+    "atuacao": "No primeiro bimestre, participamos da Mostra Tecnológica, onde o meu grupo desenvolveu um projeto voltado à criação de uma solução digital para auxiliar pessoas com TDAH na organização dos estudos e da rotina. Eu fiquei responsável pela parte de pesquisa e levantamento de informações. Busquei compreender as principais dificuldades que as pessoas com TDAH enfrentam no dia a dia e quais métodos de organização funcionam melhor para elas, como o uso de estímulos visuais. Essas informações foram fundamentais para ajudar o grupo a definir as funcionalidades do nosso projeto.",
+    "evidencias": []
+  },
+  {
+    "nome": "Festival Sesi Arte e Cultura",
+    "classe": "PROJETO 02",
+    "icone": "↗",
+    "descricao": "Curta-metragem e apresentação do livro “Capitães da Areia”.",
+    "pergunta": null,
+    "atuacao": "Projeto cultural envolvendo exposição e apresentação relacionada à obra literária “Capitães da Areia”.",
+    "evidencias": []
+  }
+]

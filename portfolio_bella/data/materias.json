@@ -1,0 +1,242 @@
+[
+  {
+    "nome": "Matemática",
+    "classe": "EXATAS",
+    "icone": "assets/matematica.webp",
+    "professores": "A preencher",
+    "bimestres": {
+      "1": {
+        "resumo": "Conteúdos, atividades e aprendizados do 1º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Matemática no 1º bimestre."
+        ],
+        "itens": [
+          "Neste primeiro bimestre de matemática, os estudos focaram em análise combinatória, binômio de Newton e probabilidade. Começamos com as técnicas de contagem, aprendendo a calcular possibilidades com o Princípio Fundamental da Contagem, permutações, arranjos e combinações, diferenciando situações onde a ordem dos elementos importa ou não. Na sequência, o Binômio de Newton conectou esses conceitos à álgebra, utilizando o Triângulo de Pascal e a fórmula do termo geral para expandir potências complexas de forma simplificada. Por fim, entramos em probabilidade, definindo o espaço amostral e os eventos. Aprendemos a calcular a chance de algo acontecer, dividindo os casos favoráveis pelo total de opções e fechamos o bimestre com conceitos mais avançados, como eventos independentes e probabilidade condicional. Aprendi que o conhecimento acadêmico não serve apenas para resolver exercícios em folha, mas sim para estruturar o pensamento de forma lógica e organizada perante qualquer desafio.",
+          "item"
+        ]
+      },
+      "2": {
+        "resumo": "Conteúdos, atividades e aprendizados do 2º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Matemática no 2º bimestre."
+        ],
+        "itens": [
+          "Neste segundo bimestre de matemática, os estudos avançaram trazendo uma introdução à estatística e o entendimento das principais medidas estatísticas, somados à continuidade dos conceitos de análise combinatória, binômio de Newton e probabilidade. Aprendemos a coletar, organizar e analisar dados de forma crítica, compreendendo como interpretar gráficos e tabelas presentes no nosso cotidiano. O foco principal ficou nas medidas de tendência central, como a média (aritmética e ponderada), a mediana e a moda, fundamentais para resumir um grande conjunto de informações em um único valor representativo e facilitar a tomada de decisões baseada em dados reais.",
+          "Item 2"
+        ]
+      },
+      "3": {
+        "resumo": "Conteúdos, atividades e aprendizados do 3º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Matemática no 3º bimestre."
+        ],
+        "itens": [
+          "Neste terceiro bimestre de matemática, o foco das aulas se dividiu entre a lógica computacional e a geometria. Tivemos uma introdução à programação, onde aprendemos os primeiros passos sobre algoritmos e raciocínio lógico estruturado. Na sequência, entramos na introdução à geometria analítica, começando pelo estudo do ponto, onde aprendemos a localizar coordenadas no plano cartesiano e a calcular a distância entre dois pontos. Depois, avançamos para o estudo da reta, entendendo suas equações, coeficientes e posições relativas, e fechamos o bimestre com o estudo das cônicas, compreendendo as propriedades e representações gráficas da circunferência, elipse, parábola e hipérbole.",
+          "Item 2"
+        ]
+      },
+      "4": {
+        "resumo": "Conteúdos, atividades e aprendizados do 4º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Matemática no 4º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      }
+    }
+  },
+  {
+    "nome": "Linguagens",
+    "classe": "LINGUAGEM",
+    "icone": "assets/linguagens.webp",
+    "professores": "A preencher",
+    "bimestres": {
+      "1": {
+        "resumo": "Conteúdos, atividades e aprendizados do 1º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Linguagens no 1º bimestre."
+        ],
+        "itens": [
+          "Neste bimestre em Linguagens, os estudos focaram no aprimoramento da comunicação, da escrita e da análise crítica. O aprendizado envolveu técnicas de leitura e interpretação textual, fundamentais para compreender diferentes gêneros e contextos, além da leitura barroca, que explorou as características e o dualismo desse movimento literário. Na parte gramatical, o foco foi a concordância nominal, garantindo a correta relação entre substantivos e seus modificadores. Por fim, na produção textual, o trabalho concentrou-se na redação da introdução, aprendendo a contextualizar o tema e apresentar a tese, além do uso estratégico de conectores para garantir a coesão e o fluxo do texto.",
+          "Item 2"
+        ]
+      },
+      "2": {
+        "resumo": "Conteúdos, atividades e aprendizados do 2º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Linguagens no 2º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      },
+      "3": {
+        "resumo": "Conteúdos, atividades e aprendizados do 3º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Linguagens no 3º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      },
+      "4": {
+        "resumo": "Conteúdos, atividades e aprendizados do 4º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Linguagens no 4º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      }
+    }
+  },
+  {
+    "nome": "Humanas",
+    "classe": "HUMANIDADES",
+    "icone": "assets/humanas.webp",
+    "professores": "A preencher",
+    "bimestres": {
+      "1": {
+        "resumo": "Conteúdos, atividades e aprendizados do 1º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Humanas no 1º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      },
+      "2": {
+        "resumo": "Conteúdos, atividades e aprendizados do 2º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Humanas no 2º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      },
+      "3": {
+        "resumo": "Conteúdos, atividades e aprendizados do 3º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Humanas no 3º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      },
+      "4": {
+        "resumo": "Conteúdos, atividades e aprendizados do 4º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Humanas no 4º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      }
+    }
+  },
+  {
+    "nome": "Naturezas",
+    "classe": "CIÊNCIAS",
+    "icone": "assets/naturezas.webp",
+    "professores": "A preencher",
+    "bimestres": {
+      "1": {
+        "resumo": "Conteúdos, atividades e aprendizados do 1º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Naturezas no 1º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      },
+      "2": {
+        "resumo": "Conteúdos, atividades e aprendizados do 2º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Naturezas no 2º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      },
+      "3": {
+        "resumo": "Conteúdos, atividades e aprendizados do 3º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Naturezas no 3º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      },
+      "4": {
+        "resumo": "Conteúdos, atividades e aprendizados do 4º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Naturezas no 4º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      }
+    }
+  },
+  {
+    "nome": "Informática",
+    "classe": "SENAI",
+    "icone": "assets/programacao.webp",
+    "professores": "A preencher",
+    "bimestres": {
+      "1": {
+        "resumo": "Conteúdos, atividades e aprendizados do 1º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Informática no 1º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      },
+      "2": {
+        "resumo": "Conteúdos, atividades e aprendizados do 2º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Informática no 2º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      },
+      "3": {
+        "resumo": "Conteúdos, atividades e aprendizados do 3º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Informática no 3º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      },
+      "4": {
+        "resumo": "Conteúdos, atividades e aprendizados do 4º bimestre.",
+        "paragrafos": [
+          "Espaço reservado para registrar conteúdos, atividades e principais aprendizados de Informática no 4º bimestre."
+        ],
+        "itens": [
+          "Item 1",
+          "Item 2"
+        ]
+      }
+    }
+  }
+]
