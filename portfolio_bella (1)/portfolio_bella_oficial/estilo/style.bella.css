@@ -1,0 +1,1486 @@
+:root {
+    --bg: #fcf8f8;
+    --surface: #ffffff;
+    --surface-soft: #fff0f4;
+    --text: #242024;
+    --muted: #756a70;
+    --pink: #d64c83;
+    --pink-dark: #ad2e62;
+    --line: rgba(36, 32, 36, .10);
+    --shadow: 0 24px 70px rgba(75, 35, 53, .10);
+    --radius: 28px;
+    --max: 1180px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 85% 8%, rgba(214, 76, 131, .10), transparent 25rem),
+        linear-gradient(135deg, #fff 0%, var(--bg) 55%, #f9e7eb 100%);
+    color: var(--text);
+    font-family: "Inter", sans-serif;
+    overflow-x: hidden;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+button, a {
+    font: inherit;
+}
+
+button {
+    border: 0;
+}
+
+a {
+    color: inherit;
+}
+
+::selection {
+    background: var(--pink);
+    color: #fff;
+}
+
+.section-shell {
+    width: min(calc(100% - 48px), var(--max));
+    margin-inline: auto;
+}
+
+.section-space {
+    padding-block: 120px;
+}
+
+.page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    transition: opacity .7s ease, visibility .7s ease;
+}
+
+.page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-mark,
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--pink);
+    color: white;
+    font-family: "Playfair Display", serif;
+    font-size: 1.4rem;
+}
+
+.loader-mark {
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.12); }
+}
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(calc(100% - 48px), var(--max));
+    margin: 18px auto 0;
+    padding: 10px 12px 10px 10px;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 999px;
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 12px 40px rgba(54, 22, 36, .07);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: "Space Mono", monospace;
+    font-size: .68rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.brand strong {
+    color: var(--pink);
+}
+
+.brand-mark {
+    width: 34px;
+    height: 34px;
+    font-size: 1.1rem;
+}
+
+.desktop-nav {
+    display: flex;
+    gap: 30px;
+    padding-right: 15px;
+}
+
+.desktop-nav a,
+.mobile-nav a {
+    text-decoration: none;
+    font-size: .78rem;
+    color: var(--muted);
+    transition: color .25s ease;
+}
+
+.desktop-nav a:hover,
+.mobile-nav a:hover {
+    color: var(--pink);
+}
+
+.menu-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--surface-soft);
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 16px;
+    height: 1px;
+    margin: 4px auto;
+    background: var(--text);
+}
+
+.mobile-nav {
+    position: fixed;
+    top: 78px;
+    left: 24px;
+    right: 24px;
+    z-index: 45;
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.95);
+    box-shadow: var(--shadow);
+}
+
+.mobile-nav.open {
+    display: flex;
+}
+
+
+/* Selos com as personagens de inspiração (Rapunzel e Barbie).
+   Bloco: .character-slot        -> selo completo (moldura + legenda)
+   Elemento: .character-slot__frame -> recorta a foto no formato do selo
+   Elemento: .character-slot__image -> a própria foto (object-fit: cover)
+   Elemento: .character-slot__tag   -> legenda em cápsula, no estilo
+             já usado em .floating-note, para manter a identidade visual. */
+.character-slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.character-slot__frame {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-soft);
+    box-shadow: var(--shadow);
+    animation: characterFloat 4.5s ease-in-out infinite;
+}
+
+.character-slot__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.character-slot__tag {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 24px rgba(34,17,25,.10);
+    font-family: "Space Mono", monospace;
+    font-size: .58rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--pink-dark);
+}
+
+/* Animação suave, igual para os dois selos */
+@keyframes characterFloat {
+    0%,
+    100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(1deg);
+    }
+}
+
+/* --- Rapunzel: selo circular, ancorado no canto do retrato principal --- */
+.character-slot-rapunzel {
+    position: absolute;
+    top: -26px;
+    right: -18px;
+    z-index: 3;
+}
+
+.character-slot-rapunzel .character-slot__frame {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    border: 4px solid var(--surface);
+}
+
+.character-slot-rapunzel .character-slot__image {
+    object-position: 70% 32%;
+}
+
+/* --- Barbie: moldura arqueada, ecoa o formato do .hero-frame --- */
+.character-slot-barbie {
+    align-self: center;
+    margin-inline: auto;
+}
+
+.character-slot-barbie .character-slot__frame {
+    width: min(100%, 230px);
+    aspect-ratio: .8;
+    border-radius: 160px 160px 32px 32px;
+    border: 4px solid var(--surface);
+}
+
+.character-slot-barbie .character-slot__image {
+    object-position: 68% 35%;
+}
+
+.hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    align-items: center;
+    gap: 70px;
+    padding-top: 90px;
+    position: relative;
+}
+
+.eyebrow {
+    font-family: "Space Mono", monospace;
+    font-size: .68rem;
+    letter-spacing: .18em;
+    color: var(--pink);
+    font-weight: 700;
+}
+
+.hero h1 {
+    margin-top: 20px;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(4rem, 8vw, 7.4rem);
+    line-height: .94;
+    font-weight: 400;
+    letter-spacing: -.045em;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--pink);
+    font-style: italic;
+}
+
+.hero-name {
+    margin-top: 28px;
+    font-family: "Space Mono", monospace;
+    font-size: .82rem;
+    letter-spacing: .08em;
+    color: var(--muted);
+}
+
+.hero-description {
+    max-width: 560px;
+    margin-top: 18px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 34px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 52px;
+    padding: 0 23px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: .78rem;
+    font-weight: 600;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.button-primary {
+    color: white;
+    background: var(--pink);
+    box-shadow: 0 14px 30px rgba(214, 76, 131, .22);
+}
+
+.button-primary:hover {
+    background: var(--pink-dark);
+    box-shadow: 0 18px 38px rgba(214, 76, 131, .30);
+}
+
+.button-ghost {
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.55);
+}
+
+.hero-visual {
+    position: relative;
+    justify-self: end;
+    width: min(100%, 350px);
+}
+
+.hero-frame {
+    position: relative;
+    aspect-ratio: .82;
+    overflow: hidden;
+    border-radius: 220px 220px 40px 40px;
+    box-shadow: var(--shadow);
+    background: var(--surface-soft);
+    transform: rotate(2deg);
+}
+
+.hero-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(26, 12, 20, .24));
+    pointer-events: none;
+}
+
+.hero-frame img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s cubic-bezier(.2,.8,.2,1);
+}
+
+.hero-frame:hover img {
+    transform: scale(1.045);
+}
+
+.floating-note {
+    position: absolute;
+    z-index: 2;
+    left: -28px;
+    bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 17px;
+    border: 1px solid rgba(255,255,255,.75);
+    border-radius: 999px;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 30px rgba(34, 17, 25, .10);
+    font-family: "Space Mono", monospace;
+    font-size: .63rem;
+}
+
+.note-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pink);
+}
+
+.visual-number {
+    position: absolute;
+    right: -20px;
+    top: 45%;
+    font-family: "Space Mono", monospace;
+    font-size: .65rem;
+    letter-spacing: .2em;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+}
+
+.scroll-hint {
+    position: absolute;
+    left: 0;
+    bottom: 35px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Space Mono", monospace;
+    font-size: .62rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+}
+
+.scroll-hint span {
+    width: 34px;
+    height: 1px;
+    background: var(--pink);
+}
+
+.section-intro h2,
+.section-heading h2,
+.annual h2 {
+    margin-top: 14px;
+    font-family: "Playfair Display", serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 6vw, 5rem);
+    letter-spacing: -.04em;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .48fr .70fr;
+    gap: 42px;
+    align-items: end;
+    margin-top: 65px;
+}
+
+.about-copy {
+    max-width: 650px;
+}
+
+.about-copy p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-top: 18px;
+}
+
+.about-copy .lead {
+    margin-top: 0;
+    color: var(--text);
+    font-family: "Playfair Display", serif;
+    font-size: 1.7rem;
+}
+
+.about-copy strong {
+    color: var(--pink);
+    font-weight: 500;
+}
+
+.objective-box {
+    position: relative;
+    margin-top: 38px;
+    padding: 26px 30px 26px 50px;
+    border-left: 2px solid var(--pink);
+    background: rgba(255,255,255,.48);
+}
+
+.objective-box p {
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--text);
+}
+
+.quote-mark {
+    position: absolute;
+    left: 15px;
+    top: 12px;
+    font-family: "DM Serif Display", serif;
+    font-size: 2rem;
+    color: var(--pink);
+}
+
+.about-card {
+    padding: 38px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.mini-label {
+    font-family: "Space Mono", monospace;
+    font-size: .64rem;
+    letter-spacing: .16em;
+    color: var(--muted);
+}
+
+.stat {
+    display: flex;
+    align-items: end;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.stat-number {
+    font-family: "Playfair Display", serif;
+    font-size: 4.4rem;
+    line-height: .8;
+    color: var(--pink);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: .75rem;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.card-line {
+    height: 1px;
+    margin: 32px 0;
+    background: var(--line);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 40px;
+    margin-bottom: 52px;
+}
+
+.section-description {
+    max-width: 280px;
+    color: var(--muted);
+    font-size: .85rem;
+    line-height: 1.7;
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.subject-card {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 16px 50px rgba(58, 25, 40, .07);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.subject-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow);
+}
+
+.subject-image {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+}
+
+.subject-image img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.subject-card:hover .subject-image img {
+    transform: scale(1.05);
+}
+
+.subject-index {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.9);
+    font-family: "Space Mono", monospace;
+    font-size: .63rem;
+}
+
+.subject-body {
+    padding: 25px 22px 24px;
+}
+
+.subject-type {
+    color: var(--pink);
+    font-family: "Space Mono", monospace;
+    font-size: .6rem;
+    letter-spacing: .13em;
+}
+
+.subject-body h3 {
+    margin-top: 9px;
+    font-family: "Playfair Display", serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+}
+
+.subject-body .bim-resumo {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.65;
+}
+
+.text-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    font-size: .72rem;
+    font-weight: 700;
+}
+
+.text-button span {
+    color: var(--pink);
+    transition: transform .2s ease;
+}
+
+.text-button:hover span {
+    transform: translate(3px, -3px);
+}
+
+.project-list {
+    display: grid;
+    gap: 2px;
+}
+
+.project-item {
+    display: grid;
+    grid-template-columns: 110px 1fr 40px;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    padding: 32px 0;
+    text-align: left;
+    color: var(--text);
+    background: transparent;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    transition: padding .3s ease;
+}
+
+.project-item:hover {
+    padding-inline: 18px;
+    background: rgba(255,255,255,.42);
+}
+
+.project-meta {
+    font-family: "Space Mono", monospace;
+    color: var(--pink);
+    font-size: .62rem;
+    letter-spacing: .13em;
+}
+
+.project-main {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.project-main strong {
+    font-family: "Playfair Display", serif;
+    font-weight: 400;
+    font-size: clamp(1.55rem, 3vw, 2.5rem);
+}
+
+.project-main small {
+    color: var(--muted);
+    font-size: .78rem;
+}
+
+.project-arrow {
+    font-size: 1.25rem;
+    color: var(--pink);
+    transition: transform .25s ease;
+}
+
+.project-item:hover .project-arrow {
+    transform: translate(4px, -4px);
+}
+
+.annual-card {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 50px;
+    padding: 70px;
+    border-radius: 40px;
+    background: var(--surface-soft);
+}
+
+.reflection-list {
+    margin-top: 45px;
+}
+
+.reflection-item {
+    display: grid;
+    grid-template-columns: 40px 1fr 30px;
+    align-items: center;
+    width: 100%;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(173, 46, 98, .16);
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.reflection-item span,
+.reflection-item i {
+    font-family: "Space Mono", monospace;
+    font-size: .65rem;
+    color: var(--pink);
+}
+
+.reflection-item strong {
+    font-family: "Playfair Display", serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+}
+
+.reflection-item i {
+    text-align: right;
+    font-style: normal;
+}
+
+.manifesto {
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 35px;
+    border-radius: 28px;
+    background: #fff8fa;
+    box-shadow: inset 0 0 0 1px rgba(173, 46, 98, .06);
+}
+
+.manifesto-label {
+    font-family: "Space Mono", monospace;
+    color: var(--muted);
+    font-size: .62rem;
+    letter-spacing: .2em;
+}
+
+.manifesto blockquote {
+    margin: 30px 0;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    line-height: 1.3;
+    font-style: italic;
+    color: var(--pink-dark);
+}
+
+.manifesto cite {
+    font-family: "Space Mono", monospace;
+    font-size: .62rem;
+    color: var(--pink);
+    font-style: normal;
+}
+
+.site-footer {
+    padding: 28px 0 35px;
+    border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--muted);
+    font-family: "Space Mono", monospace;
+    font-size: .62rem;
+}
+
+.footer-inner a {
+    text-decoration: none;
+}
+
+.footer-inner a:hover {
+    color: var(--pink);
+}
+
+.modal {
+    width: min(520px, calc(100% - 32px));
+    border: 0;
+    border-radius: 28px;
+    padding: 0;
+    background: transparent;
+}
+
+.modal::backdrop {
+    background: rgba(26, 14, 21, .48);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    position: relative;
+    padding: 48px;
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.modal-content h2 {
+    margin-top: 14px;
+    font-family: "Playfair Display", serif;
+    font-size: 2.6rem;
+    font-weight: 400;
+}
+
+.modal-content .modal-text {
+    margin-top: 18px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.modal-text p + p,
+.modal-text ul {
+    margin-top: 12px;
+}
+
+.modal-text ul {
+    padding-left: 20px;
+}
+
+.modal-text li::marker {
+    color: var(--pink);
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--surface-soft);
+    cursor: pointer;
+    font-size: 1.5rem;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay {
+    transition-delay: .12s;
+}
+
+@media (max-width: 1050px) {
+    .hero {
+        grid-template-columns: 1fr .75fr;
+        gap: 35px;
+    }
+
+    .subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid,
+    .annual-card {
+        gap: 34px;
+    }
+}
+
+@media (max-width: 800px) {
+    .desktop-nav {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 150px;
+        padding-bottom: 110px;
+    }
+
+    .hero-visual {
+        justify-self: center;
+        max-width: 410px;
+    }
+
+    .scroll-hint {
+        display: none;
+    }
+
+    .about-grid,
+    .annual-card {
+        grid-template-columns: 1fr;
+    }
+
+    .character-slot-barbie .character-slot__frame {
+        width: min(100%, 190px);
+    }
+
+    .about-card {
+        max-width: 480px;
+    }
+
+    .annual-card {
+        padding: 45px 30px;
+    }
+
+    .section-space {
+        padding-block: 85px;
+    }
+}
+
+@media (max-width: 560px) {
+    .section-shell,
+    .site-header {
+        width: min(calc(100% - 28px), var(--max));
+    }
+
+    .site-header {
+        margin-top: 12px;
+    }
+
+    .hero {
+        padding-top: 120px;
+    }
+
+    .hero h1 {
+        font-size: clamp(3.4rem, 16vw, 5rem);
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .button {
+        width: 100%;
+    }
+
+    .hero-visual {
+        width: calc(100% - 25px);
+    }
+
+    .character-slot-rapunzel {
+        top: -16px;
+        right: -8px;
+    }
+
+    .character-slot-rapunzel .character-slot__frame {
+        width: 78px;
+        height: 78px;
+    }
+
+    .floating-note {
+        left: -10px;
+    }
+
+    .section-heading {
+        display: block;
+        margin-bottom: 35px;
+    }
+
+    .section-description {
+        margin-top: 18px;
+    }
+
+    .subject-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subject-image {
+        height: 290px;
+    }
+
+    .project-item {
+        grid-template-columns: 1fr 28px;
+        gap: 10px;
+    }
+
+    .project-meta {
+        grid-column: 1 / -1;
+    }
+
+    .project-main strong {
+        font-size: 1.6rem;
+    }
+
+    .annual-card {
+        padding: 35px 22px;
+        border-radius: 28px;
+    }
+
+    .manifesto {
+        min-height: 330px;
+        padding: 28px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+    }
+
+    .modal-content {
+        padding: 40px 28px 30px;
+    }
+}
+
+/* ===================== CÓDIGOS (vídeo + bloco de código) =====================
+   Bloco novo, escrito mobile-first: por padrão os dois painéis ficam
+   empilhados (1 coluna) e só viram grid de 2 colunas a partir de 760px,
+   diferente do restante do arquivo (que usa breakpoints max-width). */
+.code-tab__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+}
+
+.code-tab__panel {
+    padding: 30px 26px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 16px 50px rgba(58, 25, 40, .07);
+}
+
+.code-tab__panel-head h3 {
+    margin-top: 8px;
+    font-family: "Playfair Display", serif;
+    font-weight: 400;
+    font-size: 1.55rem;
+}
+
+.code-tab__video-input {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.code-tab__video-input input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-family: "Inter", sans-serif;
+    font-size: .85rem;
+}
+
+.code-tab__video-input input:focus-visible,
+.code-tab__editor:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 2px;
+}
+
+.code-tab__video-frame {
+    position: relative;
+    margin-top: 18px;
+    aspect-ratio: 16 / 9;
+    border-radius: calc(var(--radius) - 10px);
+    overflow: hidden;
+    background: var(--surface-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.code-tab__video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.code-tab__placeholder {
+    max-width: 80%;
+    text-align: center;
+    color: var(--muted);
+    font-size: .8rem;
+    line-height: 1.6;
+}
+
+.code-tab__placeholder a {
+    color: var(--pink);
+    font-weight: 600;
+}
+
+.code-tab__editor-toolbar {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.code-tab__editor {
+    width: 100%;
+    min-height: 240px;
+    margin-top: 14px;
+    padding: 20px;
+    resize: vertical;
+    border-radius: calc(var(--radius) - 10px);
+    border: 1px solid var(--line);
+    background: #21152a;
+    color: #f4e9ef;
+    font-family: "Space Mono", monospace;
+    font-size: .8rem;
+    line-height: 1.7;
+    tab-size: 2;
+}
+
+.code-tab__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--pink);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.code-tab__button:hover {
+    transform: translateY(-2px);
+    background: var(--pink-dark);
+}
+
+.code-tab__button--ghost {
+    flex: 1;
+    background: var(--surface-soft);
+    color: var(--text);
+}
+
+.code-tab__button--ghost:hover {
+    background: var(--line);
+    color: var(--text);
+}
+
+@media (min-width: 480px) {
+    .code-tab__video-input {
+        flex-direction: row;
+    }
+
+    .code-tab__video-input input {
+        flex: 1;
+    }
+
+    .code-tab__button--ghost {
+        flex: none;
+    }
+}
+
+@media (min-width: 760px) {
+    .code-tab__grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* =====================================================================
+   FILTRO DE BIMESTRES (Matérias)
+   ===================================================================== */
+.bimestre-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+
+.bimestre-filter__label {
+    margin-right: 6px;
+    color: var(--pink);
+    font-family: "Space Mono", monospace;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.bimestre-btn {
+    min-width: 58px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: "Inter", sans-serif;
+    font-size: .88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .2s ease;
+}
+
+.bimestre-btn:hover {
+    border-color: var(--pink);
+    color: var(--pink);
+}
+
+.bimestre-btn.is-active {
+    border-color: var(--pink);
+    background: var(--pink);
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(214, 76, 131, .28);
+}
+
+.bimestre-btn:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 3px;
+}
+
+.subject-grid.is-switching .subject-card {
+    animation: bimFade .45s ease both;
+}
+
+@keyframes bimFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* =====================================================================
+   MELHORIAS DE RESPONSIVIDADE
+   ===================================================================== */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* evita que conteúdo largo (código, imagens) estique colunas de grid */
+.hero > *,
+.about-grid > *,
+.annual-card > *,
+.subject-grid > *,
+.code-tab__grid > * {
+    min-width: 0;
+}
+
+/* matérias: 5 cartões sem sobrar um sozinho */
+.subject-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.subject-card:last-child {
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 1100px) {
+    .subject-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .subject-card:last-child {
+        grid-column: auto;
+    }
+
+    .subject-body h3 {
+        font-size: 1.55rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .subject-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .subject-card:last-child {
+        grid-column: auto;
+    }
+
+    .subject-image {
+        height: 230px;
+    }
+
+    .bimestre-filter {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 26px;
+    }
+
+    .bimestre-filter__label {
+        grid-column: 1 / -1;
+        margin: 0 0 2px;
+    }
+
+    .bimestre-btn {
+        min-width: 0;
+        padding: 0;
+    }
+}
+
+/* código e vídeo */
+.code-tab__grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 760px) {
+    .code-tab__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+pre.code-tab__editor {
+    overflow: auto;
+    white-space: pre;
+    max-height: 420px;
+    resize: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+pre.code-tab__editor code {
+    font-family: inherit;
+}
+
+@media (max-width: 560px) {
+    .code-tab__panel {
+        padding: 24px 18px;
+    }
+
+    pre.code-tab__editor {
+        padding: 16px;
+        font-size: .74rem;
+    }
+}
+
+/* janelas (modal): nunca maiores que a tela */
+.modal-content {
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+}
+
+@media (max-width: 560px) {
+    .modal-content h2 {
+        font-size: 2rem;
+    }
+}
+
+/* botão do menu com área de toque confortável */
+.menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* telas muito pequenas */
+@media (max-width: 360px) {
+    .section-shell,
+    .site-header {
+        width: calc(100% - 24px);
+    }
+
+    .hero h1 {
+        font-size: clamp(2.9rem, 15vw, 3.4rem);
+    }
+
+    .annual-card {
+        padding: 28px 16px;
+    }
+
+    .reflection-item strong {
+        font-size: 1rem;
+    }
+}
+
+/* celular deitado / telas baixas */
+@media (max-height: 520px) and (orientation: landscape) {
+    .hero {
+        padding-top: 110px;
+        padding-bottom: 60px;
+    }
+}
+
+/* telas grandes */
+@media (min-width: 1600px) {
+    :root {
+        --max: 1320px;
+    }
+}
+
+
+/* ---------- Conteúdo escrito no HTML (cards por bimestre) ---------- */
+/* só o bloco do bimestre ativo aparece no card */
+.bim-conteudo { display: none; }
+.bim-conteudo.is-active { display: block; }
+
+/* o texto "detalhes" só aparece dentro da janela, nunca no card */
+.bim-detalhes,
+.conteudos-janelas { display: none; }
